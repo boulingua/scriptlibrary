@@ -1,0 +1,6 @@
+{
+  "package": "@boulingua/scriptbridge",
+  "version": "0.2.0",
+  "source": "scriptbridge/extension/engine.js",
+  "sha256": "7d0e94dfede23756421b50b4877c10764a7e5230a0e3d5b390bfe8851d5c604f"
+}
