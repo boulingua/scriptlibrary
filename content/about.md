@@ -2,30 +2,30 @@
 title: How this reading room works
 ---
 
-Read a book you can already understand, with a small share of its letters drawn from another alphabet. The words stay in the original language. The aim is to become comfortable seeing unfamiliar letter forms during sustained reading.
+Choose a book in a language you already understand. A small proportion of the letters appear in a different alphabet, while the words remain in the original language. The aim is to become familiar with the new letter forms through sustained reading.
 
-Start with **20% of eligible letters**, then increase or decrease the slider. Choose **Original text** at any time. Choose Greek, one shared Cyrillic introduction, Nordic, Polish or Czech. The Nordic set uses selected Norwegian/Danish and Swedish matches; Icelandic differences are explained separately.
+Start with **20% of eligible letters** and adjust the proportion with the slider. You can return to **Original text** at any time. The five options are Greek, a shared introduction to Cyrillic, Nordic, Polish and Czech. The Nordic set includes selected Norwegian/Danish and Swedish correspondences. Differences in Icelandic are explained separately.
 
 The sound matches are approximate and depend on the source language. For example, Modern Greek **β** represents a v-like sound, while Ukrainian **ґ** corresponds to hard g (explained in the introduction, excluded from the shared Cyrillic subset). German **ö** can be practised as Norwegian **ø**. German ö is **not** changed to Russian ё, which has a different sound.
 
-Some letters and contexts are deliberately skipped. The percentage is a sample of eligible letters, so 20% does not mean one fifth of all characters will change. Every PDF gives its actual replacement counts. An unchanged copy of every book is available.
+The percentage refers to a sample of eligible letters. Some letters and contexts are deliberately excluded. Selecting 20% therefore does not imply that one fifth of all characters will change. Each PDF reports the actual number of replacements. An unchanged copy is available for every book.
 
-The online reader remembers only your chosen alphabet and density in this browser. Text and fonts are hosted with the library. No account, analytics or third-party font service is used. Screen readers and pronunciation tools should use the original text: mixed scripts can change how they speak.
+The online reader stores only your chosen alphabet and density in this browser. The library hosts both text and fonts. It uses no account, analytics or third-party font service. Use the original text with screen readers and pronunciation tools, as mixing scripts may affect their pronunciation.
 
-The downloads contain complete original-language narratives, not excerpts. *Candide* omits the later editorial preface and footnotes; the Alice edition omits illustrations. Historical spelling is retained. These are reading exercises, not new translations, phonetic transcriptions, or claims of curriculum conformance.
+The downloads contain the complete narratives in the original language and retain the historical spelling. *Candide* omits the later editorial preface and footnotes. The Alice edition omits illustrations. These exercises provide neither new translations nor phonetic transcriptions. No claim is made regarding conformity with a curriculum.
 
-The same versioned mapping engine powers the [Chrome extension](../extension/), the online reader and the generated PDFs. The supplied Azbuka prototype contributed the ideas of staged introduction and an immediate original-text view.
+The [Chrome extension](../extension/), online reader and generated PDFs use the same versioned mapping engine. The staged introduction and immediate access to the original text are based on ideas from the supplied Azbuka prototype.
 
 
 ## Fixed and increasing editions
 
-Every book offers original text plus 20%, 100% and progressive 20–100% PDFs for all five practice sets. In the progressive edition, the replacement rate rises linearly by paragraph position from the beginning to the end of the entire work. It does not restart at chapters or depend on PDF page count. The online “Increasing 20–100%” mode uses exactly the same schedule and stable samples.
+For each book, you can download the original text and PDFs at 20%, 100% and a progressive 20–100% for all five practice sets. In the progressive edition, the replacement rate increases linearly with paragraph position across the entire work. Chapter boundaries do not reset the rate, and the number of PDF pages has no effect. The online “Increasing 20–100%” mode uses the same schedule and the same stable samples.
 
 ## A simplified learning exercise
 
-For learning purposes only: spelling, pronunciation, stress, dialect, rhythm and usage are only partly represented. These editions do not teach a complete alphabet or language and do not replace pronunciation instruction. 100% replaces all eligible letters, not every character. The shared Cyrillic set deliberately omits letters whose sound or use differs between national alphabets. The Nordic label groups a few useful matches, not a unified alphabet.
+These exercises represent spelling, pronunciation, stress, dialect, rhythm and usage only in part. They are intended solely for practice. They neither cover a complete alphabet or language nor replace pronunciation instruction. At 100%, all eligible letters are replaced. Other characters remain unchanged. The shared Cyrillic set deliberately excludes letters whose sound or use differs between national alphabets. The Nordic set groups a few useful correspondences and does not constitute a single alphabet.
 
-**Nur zu Lernzwecken:** Dies ist eine bewusst vereinfachte und in verschiedenen Aspekten verkürzte Darstellung von Sprache. Aussprache, Rechtschreibung, Betonung, regionale Varianten und sprachliche Zusammenhänge werden nur teilweise berücksichtigt. Die Ersetzungen sind Annäherungen, keine vollständige Lautschrift und keine Übersetzung.
+**Nur zu Lernzwecken:** Die Übungen stellen Sprache bewusst vereinfacht dar. Sie berücksichtigen Aussprache, Rechtschreibung, Betonung, regionale Varianten und sprachliche Zusammenhänge nur teilweise. Die Ersetzungen sind Annäherungen und stellen weder eine vollständige Lautschrift noch eine Übersetzung dar.
 
 ## Alphabet references
 
