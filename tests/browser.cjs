@@ -20,7 +20,17 @@ async function accessible(page,label,selector){
  const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chromium'}),headless:true,args:[]});
  try{
  const base=process.env.LIBRARY_URL||'http://localhost:1317/scriptlibrary/';
- const context=await browser.newContext({viewport:{width:1440,height:1000}});
+ // Serve a local placeholder for the external analytics script in every
+ // context, including the no-JavaScript and dark preference checks.
+ async function readerContext(options) {
+  const ctx=await browser.newContext(options);
+  await ctx.route('https://analytics.hellebo.de/**', route =>
+   route.request().resourceType()==='script'
+    ? route.fulfill({status:200,contentType:'application/javascript',body:''})
+    : route.abort());
+  return ctx;
+ }
+ const context=await readerContext({viewport:{width:1440,height:1000}});
  const page=await context.newPage();const errors=[],failed=[],consoleErrors=[],requestFailures=[];
  page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});page.on('requestfailed',r=>requestFailures.push({url:r.url(),failure:r.failure()}));
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.url());});
@@ -58,8 +68,8 @@ async function accessible(page,label,selector){
  await page.locator('label[for=menu-toggle]').click();await page.getByRole('link',{name:'How it works',exact:true}).click();assert.match(page.url(),/about\/$/);
  await page.goto(base+'books/verwandlung/');await page.locator('#mode').selectOption('fixed');await page.locator('#profile').selectOption('cyrillic');await page.locator('#density').fill('20');await page.locator('#chapter-1').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(root,'tmp/reader-mobile.png')});
  await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>window.scrollTo(0,document.querySelector('#chapter-1').getBoundingClientRect().top+scrollY-35));await page.screenshot({path:path.join(root,'tmp/reader-desktop.png')});
- const nojs=await browser.newContext({javaScriptEnabled:false});const plain=await nojs.newPage();await plain.goto(base+'books/alice/');assert.equal(await plain.locator('[data-paragraph]').count(),catalog[0].id==='alice'?JSON.parse(fs.readFileSync(path.join(root,'data/texts/alice.json'))).chapters.flatMap(c=>c.paragraphs).length:0);assert.match(await plain.locator('[data-paragraph]').first().innerText(),/^Alice was beginning/);await nojs.close();
- const automatic=await browser.newContext({colorScheme:'dark'}),autoPage=await automatic.newPage();await autoPage.goto(base+'books/alice/');await autoPage.waitForFunction(()=>document.querySelector('#reading-status').textContent.includes('letters changed'));await accessible(autoPage,'Reader tools under OS dark preference','.reader-tools');
+ const nojs=await readerContext({javaScriptEnabled:false});const plain=await nojs.newPage();await plain.goto(base+'books/alice/');assert.equal(await plain.locator('[data-paragraph]').count(),catalog[0].id==='alice'?JSON.parse(fs.readFileSync(path.join(root,'data/texts/alice.json'))).chapters.flatMap(c=>c.paragraphs).length:0);assert.match(await plain.locator('[data-paragraph]').first().innerText(),/^Alice was beginning/);await nojs.close();
+ const automatic=await readerContext({colorScheme:'dark'}),autoPage=await automatic.newPage();await autoPage.goto(base+'books/alice/');await autoPage.waitForFunction(()=>document.querySelector('#reading-status').textContent.includes('letters changed'));await accessible(autoPage,'Reader tools under OS dark preference','.reader-tools');
  await autoPage.evaluate(()=>{document.body.classList.remove('colorscheme-light','colorscheme-dark');document.body.classList.add('colorscheme-auto');});await accessible(autoPage,'Reader tools with automatic dark styling','.reader-tools');await automatic.close();
  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
  console.log('PASS: all 288 reader/edition combinations agree exactly; persisted settings, original view, dark mode, mobile menu, responsive covers, no-JS complete text; home light/dark and automatic-dark reader accessibility; no browser errors or failed requests.');

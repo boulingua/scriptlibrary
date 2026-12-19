@@ -20,7 +20,7 @@ The online reader supports fixed 0–100% and the same progressive schedule. Pre
 
 Requires Hugo **extended 0.159.2** and Go **1.26.1**, matching the existing platform toolchain. Run `./scripts/hugo.sh server --baseURL http://localhost:1313/scriptlibrary/` and open that URL. The committed books and PDFs require no generation or network source retrieval. The local checkout also contains checksum-verified tools under ignored `.tools/`; the helper uses those without changing your global PATH. Hugo resolves pinned `kit` and hugo-coder modules on the first build.
 
-The course header, footer, light/dark control and core CSS are imported from `kit v1.22.0`; reading layouts and library controls are specific to this product. No existing course files are modified. The catalogue uses the shared hub blue with language-coloured book covers. All fonts are self-hosted.
+The header, footer, light/dark control and core CSS come from the [kit version pinned in go.mod](go.mod). The reading layouts and library controls are specific to this product. The catalogue uses the shared hub blue with language-coloured book covers. All fonts are self-hosted.
 
 ## Rebuild editions
 
@@ -101,9 +101,9 @@ Do not infer that a modern translation, introduction, illustration or annotation
 
 The configured production URL is `https://boulingua.github.io/scriptlibrary/`. GitHub Pages uses the **GitHub Actions** source. `.github/workflows/pages.yml` verifies committed editions, builds with the pinned toolchain, checks local links, uploads the site and deploys successful `main` builds. Pull requests build without deployment. Repository publication, a successful workflow and a live Pages deployment are separate milestones; see the current checkpoint below.
 
-If Hugo cannot resolve modules on its first run, check network access and Go installation. If styles or downloads return 404, ensure the preview base URL includes `/scriptlibrary/`. Run production link checks against `build-check`, not a development server's livereload output. A digest mismatch requires reviewing the changed source or artifact and deliberately rebuilding it; do not bypass the verifier. A fresh clone does not require the sibling extension unless updating the engine or ZIP. The three exact local compatibility files required by the historical kit pin are documented in [docs/kit-compatibility.md](docs/kit-compatibility.md). The candidate A1 gate verifies their registered paths, old pin and matching shared bytes; retire all three files and their manifest when the approved published kit pin advances.
+If Hugo cannot resolve modules on its first run, check network access and Go installation. If styles or downloads return 404, ensure the preview base URL includes `/scriptlibrary/`. Run production link checks against `build-check`, not a development server's livereload output. A digest mismatch requires reviewing the changed source or artifact and deliberately rebuilding it; do not bypass the verifier. A fresh clone does not require the sibling extension unless updating the engine or ZIP. See the [kit compatibility record](docs/kit-compatibility.md) for the module checks.
 
-The reader loads fonts and scripts from the site and has no analytics configured. Its preferences stay in the browser; normal hosting requests still reach the hosting provider. PDFs can be downloaded for offline reading. See [NOTICE.md](NOTICE.md) for source and font terms, [LICENSE](LICENSE) for code and [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for new editorial content.
+The reader serves its fonts and reading tools locally. Its preferences stay in the browser. The [privacy notice](https://boulingua.github.io/scriptlibrary/privacy/) describes the self-hosted Plausible script and the events it measures. PDFs can be downloaded for offline reading. See [NOTICE.md](NOTICE.md) for source and font terms, [LICENSE](LICENSE) for code and [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for new editorial content.
 
 [CURRENT_STATE.md](CURRENT_STATE.md), [HANDOVER.md](HANDOVER.md) and [VALIDATION.json](VALIDATION.json) record the checkpoint, continuation procedures and initial local evidence respectively.
 

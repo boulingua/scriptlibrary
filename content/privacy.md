@@ -1,19 +1,28 @@
 ---
 title: Privacy
-analytics_policy: disabled
+analytics_policy: plausible
 analytics_notice_language: en
 analytics_notice_path: /privacy/
 ---
 
 ## Analytics
 
-Plausible Analytics is disabled on this website.
-No Plausible analytics script is loaded. Pageviews, file downloads and outbound
-link clicks are not reported to a Plausible endpoint. Hosting and any other
-services are described separately in this notice.
+Plausible Analytics is enabled on this website. The browser loads
+`https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js`
+from the self-hosted instance at `analytics.hellebo.de`. It reports page
+views, file downloads and clicks on external links under the site identifier
+`boulingua.github.io/scriptlibrary`. A page address can identify the book
+you opened. The library uses no VG WORT counting pixels.
 
+## Reading preferences
 
-The reading room has no analytics, tracking pixels, advertising, or accounts. Books, fonts and scripts are served from the same site. Selecting a practice alphabet and density stores those settings in this browser's local storage; clearing site data removes them. The reader does not store your reading history or send your selections to a server.
+The reader saves your alphabet, last practice alphabet, density and reading
+mode locally for each book you open. Clearing site data removes these settings.
+The reader does not send these settings to the analytics service. The text,
+fonts and reader controls are served by the library. You can also download a
+PDF and read it offline.
+
+## Hosting and external links
 
 Downloading or opening the website makes normal HTTP requests to its host. When deployed on GitHub Pages, GitHub processes those requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). External source links contact their respective sites only when you follow them.
 
