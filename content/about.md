@@ -10,7 +10,7 @@ The sound matches are approximate and depend on the source language. For example
 
 The percentage refers to a sample of eligible letters. Some letters and contexts are deliberately excluded. Selecting 20% therefore does not imply that one fifth of all characters will change. Each PDF reports the actual number of replacements. An unchanged copy is available for every book.
 
-The online reader stores only your chosen alphabet and density in this browser. The library hosts both text and fonts. It uses no account, analytics or third-party font service. Use the original text with screen readers and pronunciation tools, as mixing scripts may affect their pronunciation.
+Your reading preferences stay in this browser for each book. No account is required. The library hosts both text and fonts. The [privacy notice](../privacy/) explains how Plausible measures page views, downloads and clicks on external links. Use the original text with screen readers and pronunciation tools, as mixing scripts may affect their pronunciation.
 
 The downloads contain the complete narratives in the original language and retain the historical spelling. *Candide* omits the later editorial preface and footnotes. The Alice edition omits illustrations. These exercises provide neither new translations nor phonetic transcriptions. No claim is made regarding conformity with a curriculum.
 
